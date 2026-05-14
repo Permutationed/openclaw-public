@@ -1,0 +1,69 @@
+# --- secrets (never commit) ---
+openclaw.json
+openclaw.json.bak*
+openclaw.json.clobbered*
+devices/
+credentials/
+identity/
+.env
+.env.*
+*.pem
+*.key
+
+# --- private session + memory data ---
+agents/
+canvas/
+delivery-queue/
+flows/
+cron/
+!dashboard/src/app/api/actions/cron/
+!dashboard/src/app/api/actions/cron/route.ts
+memory/
+workspace/memory/
+workspace/MEMORY.md
+
+# --- but: dashboard source folders that happen to share these names ---
+!dashboard/src/lib/flows/
+!dashboard/src/lib/flows/**
+!dashboard/src/app/api/flows/
+!dashboard/src/app/api/flows/**
+
+# --- migration scratch + local logs ---
+migration/
+logs/
+acpx/
+
+# --- openclaw runtime cache + state ---
+plugin-runtime-deps/
+tmp/
+tasks/
+telegram/
+plugins/
+update-check.json
+openclaw.json.last-good
+
+# --- dashboard build / runtime ---
+dashboard/node_modules/
+dashboard/.next/
+dashboard/audit.sqlite*
+dashboard/.qdrant/bin/
+dashboard/.qdrant/storage/
+dashboard/.qdrant/snapshots/
+dashboard/.qdrant/qdrant.log
+dashboard/channels/
+
+# --- macOS / editor cruft ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.tmp
+node_modules/
+
+# --- runs / generated ---
+runs/
+*.bak-*
+.superpowers/
+
+# --- claude code local session state (never commit) ---
+.claude/

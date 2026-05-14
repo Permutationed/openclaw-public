@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.openclaw.auto-deploy</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__SCRIPT_PATH__</string>
+  </array>
+
+  <!--
+    NOTE: WorkingDirectory is intentionally omitted. launchd's chdir happens
+    before the script runs, so a missing dir respawn-loops the agent before
+    auto-deploy.sh can log a useful error. Let auto-deploy.sh `cd` itself
+    and report failures via deploy-status.json.
+  -->
+
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StartInterval</key>
+  <integer>3600</integer>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>PATH</key>
+    <string>__PATH__</string>
+    <!-- Force git auth prompts to fail fast (no TTY in launchd context). -->
+    <key>GIT_TERMINAL_PROMPT</key>
+    <string>0</string>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>__HOME__/.openclaw/logs/auto-deploy.launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/.openclaw/logs/auto-deploy.launchd.err.log</string>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>

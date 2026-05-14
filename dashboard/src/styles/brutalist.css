@@ -1,0 +1,130 @@
+/* dashboard/src/styles/brutalist.css */
+
+@layer base {
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+  }
+
+  /* Disable inherited rounded look — brutalist is sharp */
+  *, *::before, *::after { border-radius: 0; }
+
+  /* Hairline default borders — ours are 2px */
+  hr { border: 0; border-top: var(--border-w) solid var(--border); }
+
+  ::selection { background: var(--accent); color: var(--accent-fg); }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    padding: 1px 6px;
+    background: var(--surface);
+    border: var(--border-w) solid var(--ink);
+  }
+}
+
+@layer utilities {
+  .mono { font-family: var(--font-mono); }
+  .lbl  { font-size: 11px; color: var(--ink-mute); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; font-family: var(--font-mono); }
+  .data { font-family: var(--font-mono); }
+
+  /* In B, sans for prose-y labels; in C, mono for everything labels */
+  [data-theme="b"] .lbl-sans { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0.08em; }
+  [data-theme="c"] .lbl-sans { font-family: var(--font-mono); }
+
+  /* Hover-shift used on actions and theme cards */
+  .brut-press { transition: transform 0.06s, box-shadow 0.06s; }
+  .brut-press:hover { transform: translate(-2px, -2px); }
+  .brut-press:active { transform: translate(2px, 2px); }
+
+  /* Ticker scroll */
+  .animate-brut-scroll { animation: brut-scroll 50s linear infinite; }
+
+  /* Brutalist scrollbar — used by ScrollArea primitive (replaces zinc literals) */
+  .scrollbar-brut { scrollbar-width: thin; scrollbar-color: var(--ink-mute) transparent; }
+  .scrollbar-brut::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scrollbar-brut::-webkit-scrollbar-thumb { background: var(--ink-mute); }
+  .scrollbar-brut::-webkit-scrollbar-track { background: transparent; }
+}
+
+@keyframes brut-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---------------------------------------------------------------------------
+ * Reduced motion
+ * --------------------------------------------------------------------------*/
+
+/* OS-level preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-brut-scroll { animation: none !important; }
+  .brut-press { transition: opacity 0.06s !important; }
+  .brut-press:hover { transform: none !important; opacity: 0.8; }
+  .brut-press:active { transform: none !important; opacity: 0.6; }
+}
+
+/* User opt-in via Settings → "Reduce motion" toggle (data-motion="reduced") */
+html[data-motion="reduced"] .animate-brut-scroll { animation: none !important; }
+html[data-motion="reduced"] .brut-press { transition: opacity 0.06s !important; }
+html[data-motion="reduced"] .brut-press:hover { transform: none !important; opacity: 0.8; }
+html[data-motion="reduced"] .brut-press:active { transform: none !important; opacity: 0.6; }
+
+/* ---------------------------------------------------------------------------
+ * Compact density: tighten primitive paddings ~30%.
+ * Opt-in via <html data-density="compact"> (seeded by NO_FOUC + useDensity).
+ * --------------------------------------------------------------------------*/
+[data-density="compact"] .density-pad-card { padding: 0.875rem; }
+[data-density="compact"] .density-pad-row { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+[data-density="compact"] .density-pad-group { padding: 0.875rem; margin-bottom: 0.75rem; }
+
+/* Card primitive */
+[data-density="compact"] .border-2.border-ink.bg-surface.shadow-brut > .p-4,
+[data-density="compact"] .border-2.border-ink.bg-surface.shadow-brut > .p-5 {
+  padding: 0.75rem;
+}
+
+/* PageHeader: shrink the giant title and reduce vertical padding */
+[data-density="compact"] [data-page-header] {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+[data-density="compact"] [data-page-header] [data-page-title] {
+  font-size: 2.25rem !important; /* text-4xl from text-5xl */
+  line-height: 1.05 !important;
+}
+
+/* Panel header */
+[data-density="compact"] [data-panel-header] {
+  padding: 0.5rem 1rem !important;
+}
+
+/* Sidebar nav rows */
+[data-density="compact"] [data-sidebar-nav] a {
+  padding-top: 0.375rem !important;
+  padding-bottom: 0.375rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+/* Settings group spacing */
+[data-density="compact"] [data-setting-group] {
+  margin-bottom: 0.75rem;
+}
+[data-density="compact"] [data-setting-row] {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+/* DataTable th/td */
+[data-density="compact"] [data-data-table] th,
+[data-density="compact"] [data-data-table] td {
+  padding-top: 0.375rem !important;
+  padding-bottom: 0.375rem !important;
+}
+
+/* KpiCard + SysMeter */
+[data-density="compact"] [data-kpi-card] { padding: 0.75rem !important; }
+[data-density="compact"] [data-sys-meter] { padding: 0.75rem !important; }

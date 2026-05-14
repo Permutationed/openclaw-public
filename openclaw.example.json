@@ -1,0 +1,87 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "${HOME}/.openclaw/workspace",
+      "model": {
+        "primary": "lambda/Qwen/Qwen2.5-72B-Instruct-AWQ"
+      },
+      "models": {
+        "lambda/Qwen/Qwen2.5-72B-Instruct-AWQ": {
+          "alias": "Qwen2.5 72B Instruct"
+        }
+      },
+      "skills": [
+        "coding-agent",
+        "browser-automation",
+        "skill-creator",
+        "taskflow",
+        "daily-log",
+        "github",
+        "gh-issues",
+        "peekaboo"
+      ]
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "lambda": {
+        "baseUrl": "http://<YOUR_H100_HOST>:8000/v1",
+        "apiKey": "<REDACTED>",
+        "api": "openai-completions",
+        "authHeader": true,
+        "models": [
+          {
+            "id": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+            "name": "Qwen2.5 72B Instruct (Lambda)",
+            "input": [
+              "text"
+            ],
+            "contextWindow": 32768,
+            "maxTokens": 4096
+          }
+        ]
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "<REDACTED>"
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "tools": {
+    "profile": "full"
+  },
+  "wizard": {
+    "lastRunAt": "2026-04-29T01:04:18.218Z",
+    "lastRunVersion": "2026.4.26",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.4.26",
+    "lastTouchedAt": "2026-04-29T02:40:40.460Z"
+  },
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": true
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": false,
+      "botToken": "<REDACTED>",
+      "streaming": {
+        "mode": "off"
+      }
+    }
+  }
+}

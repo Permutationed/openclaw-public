@@ -1,0 +1,71 @@
+{
+  "name": "dashboard-tmp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "OPENCLAW_LOCAL_TRUSTED=${OPENCLAW_LOCAL_TRUSTED:-true} next dev --webpack",
+    "build": "next build",
+    "start": "next start",
+    "send:linkedin": "bun scripts/send-linkedin.ts",
+    "x:login": "bun scripts/login-x.ts",
+    "origami:email-benchmark": "bun scripts/origami-email-benchmark.ts",
+    "typecheck": "tsc --noEmit",
+    "scripts:typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun test src/lib/__tests__ src/lib/channels src/lib/flows src/lib/linkedin-bot src/lib/pacer src/lib/permission-watcher src/lib/settings src/lib/email src/server src/hooks src/tests/*.test.ts src/tests/*.test.tsx src/components/settings/reconciliation src/components/channels/email src/components/channels/EmailPageClient.test.tsx src/components/channels/XPageClient.test.tsx src/components/channels/ChannelPageShell.test.tsx src/components/channels/VoiceSection.test.tsx src/components/channels/linkedin/StartCampaignTab.test.tsx src/components/email src/components/sessions/SessionsClient.test.tsx src/components/ChatPanel.test.tsx src/components/ActionRunModal.test.tsx src/components/__tests__ src/app/api/auth src/app/api/email src/app/api/leads/act src/app/api/health src/app/api/reconciliation/run scripts/__tests__/scripts.test.ts && vitest run src/lib/leads",
+    "test:e2e": "playwright test",
+    "test:vitest": "vitest run src/lib/leads src/lib/channels/__tests__/x-browser-delete.test.ts src/lib/dashboard",
+    "test:leads": "vitest run src/lib/leads src/lib/channels/__tests__/x-browser-delete.test.ts",
+    "test:all": "bun run test && bun run test:vitest"
+  },
+  "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "^0.29.0",
+    "@anthropic-ai/sdk": "^0.91.1",
+    "@qdrant/js-client-rest": "^1.13.0",
+    "better-sqlite3": "^12.9.0",
+    "chokidar": "^5.0.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "lucide-react": "^1.12.0",
+    "next": "16.2.4",
+    "openai": "^6.35.0",
+    "playwright": "^1.59.1",
+    "playwright-extra": "^4.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-force-graph-2d": "^1.29.1",
+    "recharts": "^3.8.1",
+    "tailwind-merge": "^3.5.0",
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.3",
+    "@happy-dom/global-registrator": "^20.9.0",
+    "@tailwindcss/postcss": "^4",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/ws": "^8.18.1",
+    "bun-types": "^1.3.13",
+    "happy-dom": "^20.9.0",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^4.1.5"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "fast-xml-builder": "1.2.0",
+    "postcss": "8.5.12"
+  },
+  "resolutions": {
+    "fast-xml-builder": "1.2.0",
+    "postcss": "8.5.12"
+  }
+}

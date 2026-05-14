@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>ai.openclaw.dashboard</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__HOME__/.openclaw/dashboard-launcher.sh</string>
+  </array>
+
+  <!--
+    NOTE: WorkingDirectory is intentionally omitted here. The launcher script
+    mkdir -p's the log dir and cd's into the dashboard dir before exec, so a
+    missing log dir never silently swallows stdout/stderr.
+  -->
+
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PORT</key>
+    <string>18790</string>
+    <key>BIND</key>
+    <string>127.0.0.1</string>
+    <key>HOME</key>
+    <string>__HOME__</string>
+    <key>PATH</key>
+    <string>__PATH__</string>
+    <key>NODE_ENV</key>
+    <string>production</string>
+    <key>OPENCLAW_LOCAL_TRUSTED</key>
+    <string>true</string>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>__HOME__/.openclaw/logs/dashboard.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/.openclaw/logs/dashboard.err.log</string>
+
+  <key>ProcessType</key>
+  <string>Interactive</string>
+</dict>
+</plist>

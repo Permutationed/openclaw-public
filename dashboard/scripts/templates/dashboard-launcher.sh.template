@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Tiny launcher invoked by the ai.openclaw.dashboard LaunchAgent.
+#
+# IMPORTANT — log dir lifecycle (Stream 5 review #4):
+#   The dashboard plist sets StandardOutPath / StandardErrorPath under
+#   ~/.openclaw/logs/. launchd opens those files via posix_spawn_file_actions
+#   *before* it spawns this launcher, so a missing log dir at spawn time is
+#   already too late: launchd's open() failed and our stdout/stderr are
+#   pointed at /dev/null until the agent restarts.
+#
+#   The single source of truth that GUARANTEES the dir exists at launchd-spawn
+#   time is install-auto-deploy.sh's `mkdir -p "${LOG_DIR}"` (line ~58),
+#   which runs before either LaunchAgent is bootstrapped. The mkdir below is
+#   purely SELF-HEALING — it covers the case where a user `rm -rf`'d the
+#   logs dir AFTER initial install and AFTER launchd's own open() succeeded
+#   for the running session. It cannot help on a cold-start with a missing
+#   dir; in that case the operator must re-run scripts/install-auto-deploy.sh
+#   (or `mkdir -p ~/.openclaw/logs && launchctl kickstart -k
+#   gui/$UID/ai.openclaw.dashboard`).
+#
+# Rendered (token-substituted) by install-auto-deploy.sh and dropped at
+# ~/.openclaw/dashboard-launcher.sh — referenced from the dashboard plist.
+
+set -euo pipefail
+
+LOG_DIR="__HOME__/.openclaw/logs"
+DASHBOARD_DIR="__DASHBOARD_DIR__"
+NPM_BIN="__NPM_BIN__"
+
+# Best-effort self-heal for runtime `rm -rf ~/.openclaw/logs` AFTER the agent
+# was already running. If the dir was missing at launchd spawn time, this
+# mkdir succeeds but launchd's own StandardOutPath/StandardErrorPath open()
+# already failed — the operator MUST re-run install-auto-deploy.sh.
+if [[ ! -d "${LOG_DIR}" ]]; then
+  if mkdir -p "${LOG_DIR}"; then
+    # Use `logger` so the message is visible via `log show --process bash`.
+    /usr/bin/logger -t openclaw-dashboard \
+      "log dir was missing at launcher start; recreated. If logs are silent, re-run scripts/install-auto-deploy.sh and restart the LaunchAgent."
+  else
+    /usr/bin/logger -t openclaw-dashboard \
+      "log dir missing AND mkdir failed (${LOG_DIR}); dashboard will run without log persistence."
+  fi
+fi
+
+cd "${DASHBOARD_DIR}" || exit 1
+
+exec "${NPM_BIN}" start -- -p 18790
